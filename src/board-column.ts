@@ -31,7 +31,7 @@ export class BoardColumn extends Wipable {
   // Asana only renders the visible cards of a long column, so use
   // the count it shows in the column header
   countChildren(): number {
-    return parseInt(this.taskCountElement().textContent?.replace(/\D/g, '') ?? '', 10);
+    return parseInt(String(this.taskCountElement().textContent).replace(/\D/g, ''), 10);
   }
 
   elementsToMark() {
