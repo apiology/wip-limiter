@@ -56,3 +56,33 @@ test('processOnce marks list section row numbers', () => {
   expect(rowNumbers.map((rowNumber) => rowNumber.classList.contains('wip-limit-on-edge'))).toEqual([true, true, false, false]);
   expect(rowNumbers.map((rowNumber) => rowNumber.classList.contains('wip-limit-over'))).toEqual([false, false, true, true]);
 });
+
+test('processOnce marks subtask section names', () => {
+  document.body.innerHTML = `
+    <div class="ItemRow SectionRow"><div class="TaskName"><textarea>yakshaves [2]:</textarea></div></div>
+    <div class="ItemRow"></div>
+    <div class="ItemRow"></div>
+    <div class="ItemRow SectionRow"><div class="TaskName"><textarea>deferred [999]:</textarea></div></div>
+    <div class="ItemRow"></div>`;
+
+  processOnce();
+
+  const names = Array.from(document.querySelectorAll('textarea'));
+  expect(names.map((name) => name.className)).toEqual(['wip-limit-on-edge', 'wip-limit-under']);
+});
+
+test('processOnce reports a board column header without a title', () => {
+  document.body.innerHTML = `
+    <div class="BoardBody-columnHeaders"><div class="BoardGroupColumnHeader"></div></div>`;
+
+  expect(() => processOnce()).toThrow('Could not find text under');
+});
+
+test('processOnce reports a board column header without a task count', () => {
+  document.body.innerHTML = `
+    <div class="BoardBody-columnHeaders">
+      <div class="BoardGroupColumnHeader"><h2 class="BoardColumnHeaderTitle">no count [3]</h2></div>
+    </div>`;
+
+  expect(() => processOnce()).toThrow('Could not find task count under');
+});
