@@ -3,13 +3,7 @@ export abstract class Wipable {
 
   abstract elementsToMark(): Element[];
 
-  abstract children(): Element[];
-
-  countChildren() {
-    const children = this.children();
-    const count = children.length;
-    return count;
-  }
+  abstract countChildren(): number;
 
   wipLimit() {
     const title = this.title();
