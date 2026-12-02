@@ -26,6 +26,10 @@ export class SubtaskSection extends Wipable {
     return this.childElements;
   }
 
+  countChildren() {
+    return this.children().length;
+  }
+
   elementsToMark() {
     // there's no task numbering column in subtasks as of 2022-04, and
     // the grip bar on the left only shows during hoverover, so let's

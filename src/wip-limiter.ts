@@ -57,14 +57,14 @@ const buildSubtaskSections = (elements: Element[]): SubtaskSection[] => {
 
 export const processOnce = () => {
   console.debug('WIP limiter - processOnce');
-  const boardColumnElements = Array.from(document.getElementsByClassName('BoardColumn'));
-  console.debug({ boardColumnElements });
-  boardColumnElements.forEach((boardColumnElement) => {
-    const boardColumn = new BoardColumn(boardColumnElement);
+  const boardColumnHeaderElements = Array.from(document.querySelectorAll('.BoardBody-columnHeaders .BoardGroupColumnHeader'));
+  console.debug({ boardColumnHeaderElements });
+  boardColumnHeaderElements.forEach((boardColumnHeaderElement) => {
+    const boardColumn = new BoardColumn(boardColumnHeaderElement);
     boardColumn.markBackgroundColor();
   });
 
-  const taskGroupElements = Array.from(document.getElementsByClassName('TaskGroup--withHeader'));
+  const taskGroupElements = Array.from(document.getElementsByClassName('ItemGroup--withHeader'));
   console.debug({ taskGroupElements });
   taskGroupElements.forEach((taskGroupElement) => {
     const taskGroup = new TaskGroup(taskGroupElement);

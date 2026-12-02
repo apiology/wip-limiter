@@ -34,6 +34,10 @@ export class TaskGroup extends Wipable {
     return tasks;
   }
 
+  countChildren() {
+    return this.children().length;
+  }
+
   elementsToMark() {
     const children = this.children();
     console.debug('children:', children);
